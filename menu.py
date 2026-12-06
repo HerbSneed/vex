@@ -1,10 +1,11 @@
 #!/usr /bin/env python3
 from chat_history import load_conversations
+from colorize import *
 
 def mainMenu():
     userChoice = 0
-    print("\n1: New chat\n2: View past chats\n3: Quit")
-    userChoice = int(input("Select an option: "))
+    print("\n1: New chat\n2: View past chats\n3: Quit\n")
+    userChoice = int(input(f"\033[32mSelect an option: \033[0m\n"))
     return userChoice
 
 

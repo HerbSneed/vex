@@ -20,7 +20,7 @@ def chatV1(string, conversation):
     model='qwen3:8b',
     messages=[
       {
-        "role": "system",
+        "role": "VEX",
         "content": SYSTEM_PROMPT
       },
       
@@ -31,7 +31,15 @@ def chatV1(string, conversation):
     "role": "VEX",
     "content": response.message.content
   })
-  print("\n")
+  
+  
+  # print(response['message']['role'])
+  print(f"\n\033[32mVEX\033[0m")
   print(response['message']['content'])
   print("\n")
+
   return conversation
+
+# GREEN: f"\033[32mSelect an option: \033[0m\n"))
+# BLUE: "\033[34mUSER\033[0m"
+

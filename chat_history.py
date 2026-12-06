@@ -3,6 +3,7 @@ import json
 import os
 from conversation import Conversation
 from util import timestamp
+from colorize import *
 
 currentTime = timestamp()
 
@@ -30,7 +31,12 @@ def loadPastChat(userChoice, conversations):
         if userChoice == int(conversation[0]):
             pastContent = conversation[1]
             for i in pastContent.messages:
-                print(f"{i['role']}\n{i['content']}\n")
+                role = i["role"]
+                if role == "VEX":
+                    role = f"\033[32mVEX\033[0m"
+                elif role == "USER":
+                    role = "\033[34mUSER\033[0m"
+                print(f"{role}:\n{i['content']}\n")
     return pastContent
 
 def createNewConversation(conversations):
